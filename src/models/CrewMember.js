@@ -1,5 +1,6 @@
 export class CrewMember {
-    constructor(name, specialty) {
+    constructor({ id, name, specialty }) {
+        this.id = id;
         this.name = name;
         this.specialty = specialty;
         this.health = 100;
@@ -8,7 +9,7 @@ export class CrewMember {
     }
     isAlive() { return this.health > 0; }
     modifyHealth(amount) {
-        if (!this.isAlive()) return;               // los muertos no revives
+        if (!this.isAlive()) return;               // the dead stay dead
         this.health = Math.max(0, Math.min(100, this.health + amount));
         this.updateStatus();
     }

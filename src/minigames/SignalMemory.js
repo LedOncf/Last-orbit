@@ -4,7 +4,7 @@ const GOAL = 4, STEP = 700;
 const rnd = () => Math.floor(Math.random() * 4);
 
 export class SignalMemory extends Minigame {
-    constructor(c, o) { super(c, { ...o, duration: 45000, title: 'Señal desconocida' }); }
+    constructor(c, o) { super(c, { ...o, duration: 45000, title: 'Unknown Signal' }); }
     init() { this.seq = [rnd(), rnd()]; this.score = 0; this.mistakes = 0; this.replay(); }
     replay() { this.phase = 'show'; this.t = 0; this.lit = -1; this.flash = 0; this.pos = 0; }
     update(dt) {
@@ -26,7 +26,7 @@ export class SignalMemory extends Minigame {
             ctx.fillRect(...this.rect(i));
         }
         ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.textAlign = 'right';
-        ctx.fillText(`${this.phase === 'show' ? 'Observa' : 'Repite'} · ${this.score}/${GOAL} · fallos ${this.mistakes}/2`, this.w - 10, 22);
+        ctx.fillText(`${this.phase === 'show' ? 'Watch' : 'Repeat'} · ${this.score}/${GOAL} · mistakes ${this.mistakes}/2`, this.w - 10, 22);
         ctx.textAlign = 'left';
     }
     onDown(x, y) {

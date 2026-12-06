@@ -1,6 +1,7 @@
 export class CrewManager {
     constructor(state) { this.state = state; }
     addCrewMember(m) { this.state.crew.push(m); }
+    hasCrew(id) { return this.state.crew.some(m => m.id === id && m.isAlive()); }
     getCrew() { return [...this.state.crew]; }
     getAlive() { return this.state.crew.filter(m => m.isAlive()); }
     getWeakest() { return this.getAlive().sort((a, b) => a.health - b.health)[0] ?? null; }

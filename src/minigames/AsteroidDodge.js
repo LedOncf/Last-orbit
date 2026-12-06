@@ -1,7 +1,7 @@
 import { Minigame } from './Minigame.js';
 
 export class AsteroidDodge extends Minigame {
-    constructor(c, o) { super(c, { ...o, duration: 18000, title: 'Campo de asteroides' }); }
+    constructor(c, o) { super(c, { ...o, duration: 18000, title: 'Asteroid Field' }); }
     init() { this.x = this.w / 2; this.rocks = []; this.acc = 0; this.lives = 3; this.inv = 0; }
     update(dt) {
         this.acc += dt; this.inv = Math.max(0, this.inv - dt);

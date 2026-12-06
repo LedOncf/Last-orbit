@@ -1,2 +1,2 @@
-export const initialResources = { oxygen: 100, food: 100, energy: 100, materials: 50 };
-export const initialDiscovery = { researchLevel: 0, anomalyLevel: 0 };
+// Official resource model (GDD): energy, lifeSupport, integrity are 0-10; science is an uncapped counter.
+export const initialResources = { energy: 10, lifeSupport: 10, integrity: 10, science: 0 };

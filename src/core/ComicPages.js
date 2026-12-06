@@ -6,7 +6,7 @@ function update() {
     const ind = document.getElementById('page-indicator');
     const btn = document.getElementById('btn-next-page');
     if (ind) ind.textContent = `${index + 1} / ${pages.length}`;
-    if (btn) btn.textContent = hasNext() ? 'Next page →' : 'Go to Ending →';
+    if (btn) btn.textContent = hasNext() ? 'Next page →' : 'Begin Catastrophe →';
 }
 const hasNext = () => index < pages.length - 1;
 

@@ -1,7 +1,7 @@
-// TODO: reemplazar por la pantalla de selección de tripulación
+// Single source of truth for crew ids and names. Presentation text lives in loadoutData.js.
 export const crewData = [
-    { name: 'Danko',      specialty: 'Piloto' },
-    { name: 'Dr. Candy',  specialty: 'Médico' },
-    { name: 'Chem. Jan',  specialty: 'Químico' },
-    { name: 'Eng. Najo',  specialty: 'Ingeniero' }
+    { id: 'danko', name: 'Eng. Danko', specialty: 'Deep-space links' },
+    { id: 'candy', name: 'Dr. Candy',  specialty: 'Psychology' },
+    { id: 'jan',   name: 'Chem. Jan',  specialty: 'Space toxicology' },
+    { id: 'najo',  name: 'Eng. Najo',  specialty: 'Propulsion and structures' }
 ];

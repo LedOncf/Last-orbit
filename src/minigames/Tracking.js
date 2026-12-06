@@ -2,7 +2,7 @@ import { Minigame } from './Minigame.js';
 const R = 38;
 
 export class Tracking extends Minigame {
-    constructor(c, o) { super(c, { ...o, duration: 15000, title: 'Acoplamiento' }); }
+    constructor(c, o) { super(c, { ...o, duration: 15000, title: 'Docking' }); }
     init() { this.cx = this.w / 2; this.cy = this.h / 2; this.tx = this.cx; this.ty = this.cy; this.inside = 0; this.on = false; }
     update(dt) {
         const t = this.elapsed;

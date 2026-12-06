@@ -15,7 +15,7 @@ Designed as a **roguelike** experience, **no two runs are ever the same**. Caref
 Success begins before liftoff. Under strict operational constraints, you must organize your expedition by choosing:
 
 - **Your Spacecraft:** Select between three distinct vessel classes (**Pegaso-I**, **Hércules-IV**, or **Talos-IA**), each built around a different engineering philosophy with unique structural advantages, crew capacities, and operational trade-offs.
-- **Scientific Payload:** Equip one specialized exploration instrument (**MIS-Lynceus**, **SAL-Phoebus**, or **D2C2-Prometeo**) depending on the analytical method and depth of study you want to attempt on **3I/Nyx**.
+- **Scientific Payload:** Equip one specialized exploration instrument (**MIS-Lynceus**, **SAL-Phoebus**, or **D2C2-Prometheus**) depending on the analytical method and depth of study you want to attempt on **3I/Nyx**.
 - **Specialist Crew:** Assemble your team from four experts (**Danko**, **Dr. Candy**, **Chem. Jan**, and **Eng. Najo**), balancing technical expertise, human resilience, and ship requirements.
 
 ## 🔭 Space Concepts Introduced

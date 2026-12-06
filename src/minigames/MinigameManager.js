@@ -4,7 +4,7 @@ import { SignalMemory } from './SignalMemory.js';
 import { AsteroidDodge } from './AsteroidDodge.js';
 import { Tracking } from './Tracking.js';
 
-// Un minijuego por hoja. Para cambiar uno, cambia la clase aquí.
+// One minigame per page. To change one, change its class here.
 const REGISTRY = { 1: DebrisShooter, 2: Calibration, 3: SignalMemory, 4: AsteroidDodge, 5: Tracking };
 let current = null;
 

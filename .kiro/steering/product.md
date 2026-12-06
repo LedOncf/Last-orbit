@@ -1,0 +1,13 @@
+# Product
+
+**LAST ORBIT: Critical Hand** is a browser-based roguelike strategy / resource-management / narrative survival game with retro aerospace pixel-art styling. It was built for the NASA Space Apps Challenge.
+
+- Premise: the player is Commander Luke and has 72 hours to intercept the interstellar object 3I/Nyx. After the call, a typed comet story leads to `#screen-prepare` (text only, typed slowly), which advances to the Loadout by itself. Confirming the Loadout shows `#screen-launch` (launch image only, advances once after a delay, click or key), then the Catastrophe and 3 survival days.
+- Pre-launch loadout: one of 3 ships (Pegaso-I, Hércules-IV, Talos-IA), one science payload, and a crew of specialists (Danko, Dr. Candy, Chem. Jan, Eng. Najo).
+- Flow: Prepare Mission -> Loadout -> Launch -> Catastrophe -> 3 Days -> optional Final Dilemma (Day 3 only) -> Endings. Each day has one random event with crew-dependent resolution. The Talos-IA passive (+1 science) is applied when each Day starts and shown in the Day start list. Travel and extraction costs are applied in `beginCatastrophe`. There are no cards. `ComicPages`, `src/minigames/` and the `screen-game` markup remain in the repo but the flow does not use them.
+- Official resource model (from the GDD): `energy`, `lifeSupport`, `integrity` (each 0-10) and `science` (uncapped counter). Resources start at 10/10/10/0 (energy/lifeSupport/integrity/science) for every ship and payload. Reaching 0 in energy, lifeSupport or integrity is a defeat. No other resources exist (no oxygen, food or materials).
+- Four endings: defeat, plus three by science: `< 5` professional failure, `5-9` scientific success, `>= 10` historic discovery. Defeat shows `NO SIGNAL - GAME OVER`. The three non-defeat endings (professional failure, scientific success, historic discovery) show one full image and Play Again, with no text, resources or stats. Defeat shows terminal text without an image. Crew, ships, Catastrophe, events and the Dilemma also have images; artifact images are pending (placeholders). Narrative text is typed with a Skip control (and click to skip); key phrases use `.emphasis`.
+- Language: all player-facing text (UI, dialogues, events, minigames, endings, toasts) is 100% English. Never add Spanish strings.
+- Educational goal: teach real astrophysics and aerospace concepts (hyperbolic trajectories, comets, spectrometry, LIBS, drilling). Keep content scientifically plausible.
+- Design source of truth: `docs/GDD_LAST_ORBIT.md`. Check it before changing mechanics, balance, or narrative.
+- Live deployment: Azure Static Web Apps (see `README.md`).

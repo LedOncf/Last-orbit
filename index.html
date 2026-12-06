@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Last Orbit</title>
     <link rel="stylesheet" href="styles/main.css">
-    <link rel="stylesheet" href="styles/cards.css">
 </head>
 <body>
     <div id="screen-intro" class="screen active">
@@ -27,7 +26,6 @@
             <header class="loadout-header">
                 <p class="loadout-kicker">LAST ORBIT / FLIGHT DECK 01</p>
                 <h1>MISSION LOADOUT // TACTICAL CONFIGURATION</h1>
-                <p class="loadout-subtitle">Commander Luke, allocate your vessel, scientific payload, and specialist crew before departure. Higher scientific capability demands stricter resource management.</p>
             </header>
 
             <ol class="loadout-round-indicator" aria-label="Loadout rounds">
@@ -72,9 +70,10 @@
                     <dl id="loadout-summary"></dl>
                     <p class="loadout-capacity" id="loadout-capacity">CREW CAPACITY // SELECT A SPACECRAFT</p>
                     <div class="loadout-meters">
-                        <div class="telemetry-meter"><div><span>ENERGY</span><strong>10 / 10</strong></div><i><b></b></i></div>
-                        <div class="telemetry-meter"><div><span>HULL INTEGRITY</span><strong>10 / 10</strong></div><i><b></b></i></div>
-                        <div class="telemetry-meter"><div><span>LIFE SUPPORT</span><strong>10 / 10</strong></div><i><b></b></i></div>
+                        <div class="telemetry-meter"><div><span>ENERGY</span><strong id="meter-energy-value">10 / 10</strong></div><i><b id="meter-energy-fill"></b></i></div>
+                        <div class="telemetry-meter"><div><span>HULL INTEGRITY</span><strong id="meter-integrity-value">10 / 10</strong></div><i><b id="meter-integrity-fill"></b></i></div>
+                        <div class="telemetry-meter"><div><span>LIFE SUPPORT</span><strong id="meter-lifeSupport-value">10 / 10</strong></div><i><b id="meter-lifeSupport-fill"></b></i></div>
+                        <div class="telemetry-meter"><div><span>SCIENCE</span><strong id="meter-science-value">0</strong></div><i><b id="meter-science-fill" style="width:0"></b></i></div>
                     </div>
                     <div class="loadout-actions">
                         <button id="btn-loadout-back" class="loadout-back">BACK TO BRIEFING</button>
@@ -82,11 +81,16 @@
                         <button id="btn-loadout-next" class="loadout-confirm" disabled>NEXT ROUND</button>
                         <button id="btn-confirm-loadout" class="loadout-confirm" hidden disabled>CONFIRM LOADOUT &amp; LAUNCH</button>
                     </div>
+                    <p id="loadout-error" class="story-error" role="alert" hidden></p>
                     <p class="loadout-lock" id="loadout-lock">CONFIGURATION INCOMPLETE // LAUNCH LOCKED</p>
                 </aside>
             </div>
             <footer class="loadout-footer"><span>DSN LINK: NOMINAL</span><span>DESTINATION: 3I / NYX</span><span>DEPARTURE WINDOW: T-00:00</span></footer>
         </div>
+    </div>
+
+    <div id="screen-launch" class="screen launch-screen">
+        <div class="image-box image-box--launch"><img id="launch-image" alt=""></div>
     </div>
 
     <div id="screen-story" class="screen story-screen">
@@ -103,7 +107,7 @@
                     </aside>
                 </figure>
                 <div class="story-copy">
-                    <p id="story-text"></p>
+                    <p id="story-text" class="narrative-text typing-target"></p>
                     <div class="story-actions" id="story-actions"></div>
                 </div>
             </div>
@@ -117,7 +121,6 @@
             <div class="hud-crew" id="hud-crew"></div>
             <div class="hud-meta" id="hud-meta"></div>
         </header>
-        <div id="event-banner" class="event-banner" hidden></div>
 
         <div class="comic-pages">
             <div class="comic-layout comic-page active" data-page="1">
@@ -125,7 +128,7 @@
                     <canvas class="minigame-canvas" data-minigame="1"></canvas>
                 </div>
                 <div class="comic-panel panel--2">
-                    <img src="assets/img/img1.png" alt="launch" class="comic-panel-img">
+                    <img src="assets/img/launch.png" alt="launch" class="comic-panel-img">
                 </div>
                 <div class="comic-panel panel--3">
                     <img src="assets/img/img2.png" alt="view" class="comic-panel-img">
@@ -180,10 +183,6 @@
             </div>
         </div>
 
-        <div class="card-tray">
-            <span id="plays-left"></span>
-            <div class="card-hand" id="card-hand"></div>
-        </div>
         <div class="game-footer">
             <span id="minigame-hint" class="hint"></span>
             <span id="page-indicator" class="page-indicator">1 / 5</span>
@@ -191,15 +190,102 @@
         </div>
     </div>
 
+    <div id="screen-catastrophe" class="screen story-screen">
+        <main class="story-console">
+            <p class="story-kicker">EMERGENCY // ALL HANDS</p>
+            <h1 id="catastrophe-title">CATASTROPHE</h1>
+            <ul class="day-resources" id="catastrophe-resources">
+                <li>SCIENCE <strong id="catastrophe-res-science">0</strong></li>
+                <li>ENERGY <strong id="catastrophe-res-energy">0</strong></li>
+                <li>LIFE SUPPORT <strong id="catastrophe-res-lifeSupport">0</strong></li>
+                <li>INTEGRITY <strong id="catastrophe-res-integrity">0</strong></li>
+            </ul>
+            <div class="story-layout">
+                <div class="image-box image-box--stage"><img id="catastrophe-image" alt="" hidden></div>
+                <div class="story-copy">
+                    <p id="catastrophe-alert-text" class="narrative-text"></p>
+                    <p id="catastrophe-scenario-text" class="narrative-text"></p>
+                    <ul class="day-deltas" id="catastrophe-deltas"></ul>
+                    <p id="catastrophe-error" class="story-error" role="alert" hidden></p>
+                    <div class="story-actions">
+                        <button id="btn-catastrophe-continue" class="btn-nav btn-nav--highlight" disabled>Continue to Day 1</button>
+                    </div>
+                </div>
+            </div>
+            <div class="story-telemetry"><span>DSN CHANNEL // SECURE</span><span>STATUS // CRITICAL</span><span>MISSION CLOCK // RUNNING</span></div>
+        </main>
+    </div>
+
+    <div id="screen-day" class="screen story-screen">
+        <main class="story-console">
+            <p class="story-kicker">SURVIVAL LOG // RETURN TRANSIT</p>
+            <h1 id="day-indicator">DAY 1 / 3</h1>
+            <ul class="day-resources" id="day-resources">
+                <li>SCIENCE <strong id="day-res-science">0</strong></li>
+                <li>ENERGY <strong id="day-res-energy">0</strong></li>
+                <li>LIFE SUPPORT <strong id="day-res-lifeSupport">0</strong></li>
+                <li>INTEGRITY <strong id="day-res-integrity">0</strong></li>
+            </ul>
+            <div class="story-layout">
+                <div class="image-box image-box--stage"><img id="day-image" alt="" hidden></div>
+                <div class="story-copy">
+                    <p id="day-event-title"></p>
+                    <p id="day-start-label" class="day-list-label">Start of day changes</p>
+                    <ul class="day-deltas" id="day-start-deltas"></ul>
+                    <p id="day-event-intro" class="narrative-text"></p>
+                    <p id="day-resolution-text" class="narrative-text"></p>
+                    <p id="day-resolution-label" class="day-list-label" hidden>Event resolution changes</p>
+                    <ul class="day-deltas" id="day-deltas"></ul>
+                    <p id="day-error" class="story-error" role="alert" hidden></p>
+                    <div class="story-actions" id="day-resolution-actions"></div>
+                    <div class="story-actions">
+                        <button id="btn-end-day" class="btn-nav btn-nav--highlight" disabled>End Day</button>
+                    </div>
+                </div>
+            </div>
+            <div class="story-telemetry"><span>DSN CHANNEL // SECURE</span><span>CREW // ABOARD</span><span>MISSION CLOCK // RUNNING</span></div>
+        </main>
+    </div>
+
+    <div id="screen-dilemma" class="screen story-screen">
+        <main class="story-console">
+            <p class="story-kicker">FINAL DILEMMA // DAY 3</p>
+            <h1 id="dilemma-title">MAGNETIC STORM</h1>
+            <ul class="day-resources" id="dilemma-resources">
+                <li>SCIENCE <strong id="dilemma-res-science">0</strong></li>
+                <li>ENERGY <strong id="dilemma-res-energy">0</strong></li>
+                <li>LIFE SUPPORT <strong id="dilemma-res-lifeSupport">0</strong></li>
+                <li>INTEGRITY <strong id="dilemma-res-integrity">0</strong></li>
+            </ul>
+            <div class="story-layout">
+                <div class="image-box image-box--stage"><img id="dilemma-image" alt="" hidden></div>
+                <div class="story-copy">
+                    <p id="dilemma-text"></p>
+                    <p id="dilemma-result-text"></p>
+                    <ul class="day-deltas" id="dilemma-deltas"></ul>
+                    <p id="dilemma-error" class="story-error" role="alert" hidden></p>
+                    <div class="story-actions">
+                        <button id="btn-dilemma-safe" class="btn-nav">Play it Safe</button>
+                        <button id="btn-dilemma-risk" class="btn-nav btn-nav--highlight">Risk It</button>
+                    </div>
+                </div>
+            </div>
+            <div class="story-telemetry"><span>DSN CHANNEL // DEGRADED</span><span>STORM // ACTIVE</span><span>MISSION CLOCK // RUNNING</span></div>
+        </main>
+    </div>
+
+    <div id="screen-prepare" class="screen story-screen story-screen--text-only">
+        <p id="prepare-text" class="narrative-text typing-target"></p>
+    </div>
+
     <div id="screen-ending" class="screen">
         <div class="ending-content">
-            <h2 id="ending-title"></h2>
-            <p id="ending-text"></p>
-            <ul id="ending-stats"></ul>
+            <div id="ending-body"></div>
             <button id="btn-restart" class="btn-nav btn-nav--highlight">Play Again</button>
         </div>
     </div>
 
+    <button id="skip-typing" class="btn-skip" type="button" hidden>Skip</button>
     <div id="toast" class="toast" role="status"></div>
     <script type="module" src="src/main.js"></script>
 </body>

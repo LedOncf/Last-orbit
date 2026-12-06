@@ -1,8 +1,9 @@
-// Recompensa máxima por hoja (se escala por el resultado 0..1)
+// Pre-survival minigames give no resource rewards, so the survival phase starts from the exact GDD numbers.
+// Non-resource effects (e.g. crew mental health) are kept.
 export const minigamesData = {
-    1: { title: 'Limpieza de escombros', hint: 'Toca los blancos antes de que desaparezcan.',   reward: { resources: { materials: 25 } } },
-    2: { title: 'Calibración',            hint: 'Toca cuando la aguja esté en la zona verde.',   reward: { resources: { energy: 15 } } },
-    3: { title: 'Señal desconocida',      hint: 'Repite la secuencia de luces.',                 reward: { discovery: { researchLevel: 12 } } },
-    4: { title: 'Campo de asteroides',    hint: 'Mueve la nave para esquivar. 3 vidas.',         reward: { resources: { oxygen: 15 } } },
-    5: { title: 'Acoplamiento',           hint: 'Mantén el cursor sobre el objetivo.',           reward: { resources: { food: 10 }, crew: { mentalHealth: 15 } } }
+    1: { title: 'Debris Cleanup',     hint: 'Tap the targets before they disappear.',        reward: { resources: {} } },
+    2: { title: 'Calibration',        hint: 'Tap when the needle is in the green zone.',     reward: { resources: {} } },
+    3: { title: 'Unknown Signal',     hint: 'Repeat the sequence of lights.',                reward: { resources: {} } },
+    4: { title: 'Asteroid Field',     hint: 'Move the ship to dodge. 3 lives.',              reward: { resources: {} } },
+    5: { title: 'Docking',            hint: 'Keep the cursor on the target.',                reward: { resources: {}, crew: { mentalHealth: 15 } } }
 };
